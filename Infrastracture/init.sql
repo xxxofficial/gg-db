@@ -31,10 +31,12 @@ CREATE TABLE teams (
 );
 
 CREATE TABLE team_members (
-    team_id INT REFERENCES teams(id) ON DELETE CASCADE,
-    user_id INT REFERENCES users(id) ON DELETE CASCADE,
-    joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (team_id, user_id)
+    id SERIAL PRIMARY KEY,
+    team_id INT NOT NULL REFERENCES teams(id) ON DELETE CASCADE,
+    user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    joined_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    left_at TIMESTAMP DEFAULT NULL,
+    CHECK (left_at IS NULL OR left_at >= joined_at)
 );
 
 CREATE TABLE tournaments (
@@ -59,21 +61,23 @@ CREATE TABLE tournament_registrations (
 CREATE TABLE matches (
     id SERIAL PRIMARY KEY,
     tournament_id INT NOT NULL REFERENCES tournaments(id) ON DELETE CASCADE,
-    team1_id INT REFERENCES teams(id) ON DELETE SET NULL,
-    team2_id INT REFERENCES teams(id) ON DELETE SET NULL,
     round_number INT NOT NULL,
     scheduled_at TIMESTAMP,
-    team1_score INT DEFAULT 0,
-    team2_score INT DEFAULT 0,
-    winner_team_id INT REFERENCES teams(id) ON DELETE SET NULL,
     status VARCHAR(30) NOT NULL DEFAULT 'scheduled'
+);
+
+CREATE TABLE match_participants (
+    match_id INT NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
+    team_id INT NOT NULL REFERENCES teams(id) ON DELETE RESTRICT,
+    score INT NOT NULL DEFAULT 0,
+    PRIMARY KEY (match_id, team_id)
 );
 
 CREATE TABLE match_player_stats (
     id SERIAL PRIMARY KEY,
-    match_id INT NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
+    match_id INT NOT NULL,
     user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    team_id INT NOT NULL REFERENCES teams(id) ON DELETE CASCADE,
+    team_id INT NOT NULL,
     kills INT DEFAULT 0,
     deaths INT DEFAULT 0,
     mvp_points INT DEFAULT 0
@@ -84,7 +88,8 @@ CREATE TABLE tournament_prizes (
     tournament_id INT NOT NULL REFERENCES tournaments(id) ON DELETE CASCADE,
     place INT NOT NULL,
     reward_description VARCHAR(255) NOT NULL,
-    team_winner_id INT REFERENCES teams(id) ON DELETE SET NULL
+    team_winner_id INT REFERENCES teams(id) ON DELETE SET NULL,
+    UNIQUE (tournament_id, place)
 );
 
 CREATE TABLE notifications (
@@ -104,3 +109,16 @@ CREATE TABLE news_posts (
     author_id INT REFERENCES users(id) ON DELETE SET NULL,
     published_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE UNIQUE INDEX uq_match_player_stats
+    ON match_player_stats (match_id, team_id);
+
+ALTER TABLE match_player_stats
+    ADD CONSTRAINT fk_stats_participant
+        FOREIGN KEY (match_id, team_id)
+            REFERENCES match_participants (match_id, team_id)
+            ON DELETE CASCADE;
+
+CREATE UNIQUE INDEX uq_team_members_active
+    ON team_members (team_id, user_id)
+    WHERE left_at IS NULL;
