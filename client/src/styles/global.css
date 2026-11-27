@@ -1,0 +1,24 @@
+:root {
+  --bg: #0f1220;
+  --card: #181c32;
+  --field: #10132a;
+  --border: #2c3258;
+  --text: #e8eaf6;
+  --muted: #9aa0c3;
+  --label: #b8bddb;
+  --accent: #6c5ce7;
+  --accent-hover: #7d6ff0;
+  --accent-soft: #8f84f5;
+  --danger: #ff8a80;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
