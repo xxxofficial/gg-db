@@ -20,7 +20,7 @@ const visible = ref(false)
       <input
         :value="modelValue"
         :type="visible ? 'text' : 'password'"
-        :placeholder="placeholder ?? '••••••'"
+        :placeholder="placeholder ?? '••••••••'"
         :autocomplete="autocomplete"
         @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
       />
@@ -31,43 +31,4 @@ const visible = ref(false)
   </label>
 </template>
 
-<style scoped>
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--label);
-}
-
-.wrap {
-  position: relative;
-}
-
-input {
-  width: 100%;
-  padding: 11px 90px 11px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--field);
-  color: #fff;
-  font-size: 15px;
-  outline: none;
-}
-
-input:focus {
-  border-color: var(--accent);
-}
-
-.eye {
-  position: absolute;
-  right: 6px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: transparent;
-  border: none;
-  color: var(--accent-soft);
-  font-size: 12px;
-  cursor: pointer;
-}
-</style>
+<style src="../../styles/auth-styles/password-input.css" scoped></style>

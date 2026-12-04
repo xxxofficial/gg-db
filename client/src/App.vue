@@ -14,12 +14,4 @@ const { isAuthorized } = useAuth()
 </template>
 
 <style scoped>
-.page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: radial-gradient(circle at 20% 20%, #2a1f5c 0%, #0f1220 60%);
-}
 </style>

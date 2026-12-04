@@ -24,29 +24,5 @@ defineEmits<{ 'update:modelValue': [mode: AuthMode] }>()
   </div>
 </template>
 
-<style scoped>
-.tabs {
-  display: flex;
-  background: var(--field);
-  border-radius: 10px;
-  padding: 4px;
-  margin-bottom: 20px;
-}
-
-button {
-  flex: 1;
-  border: none;
-  background: transparent;
-  color: var(--muted);
-  padding: 10px;
-  border-radius: 8px;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-button.active {
-  background: var(--accent);
-  color: #fff;
-}
+<style src="../../styles/auth-styles/auth-tabs.css" scoped>
 </style>

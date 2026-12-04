@@ -23,27 +23,4 @@ defineEmits<{ 'update:modelValue': [value: string] }>()
   </label>
 </template>
 
-<style scoped>
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--label);
-}
-
-input {
-  width: 100%;
-  padding: 11px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--field);
-  color: #fff;
-  font-size: 15px;
-  outline: none;
-}
-
-input:focus {
-  border-color: var(--accent);
-}
-</style>
+<style src="../../styles/auth-styles/base-input.css" scoped></style>

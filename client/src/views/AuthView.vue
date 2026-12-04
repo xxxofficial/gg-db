@@ -15,7 +15,6 @@ const mode = ref<AuthMode>('login')
 
     <AuthTabs v-model="mode" />
 
-    <!-- :key сбрасывает состояние формы при переключении вкладки -->
     <LoginForm v-if="mode === 'login'" key="login" />
     <RegisterForm v-else key="register" />
 
@@ -32,26 +31,4 @@ const mode = ref<AuthMode>('login')
   </div>
 </template>
 
-<style scoped>
-.card {
-  width: 100%;
-  max-width: 420px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 32px 28px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-}
-
-.switch {
-  text-align: center;
-  font-size: 13px;
-  color: var(--muted);
-  margin: 18px 0 0;
-}
-
-.switch a {
-  color: var(--accent-soft);
-  text-decoration: none;
-}
-</style>
+<style src="../styles/view-styles/auth-view.css" scoped></style>

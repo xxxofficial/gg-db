@@ -5,17 +5,4 @@
   </header>
 </template>
 
-<style scoped>
-.logo {
-  font-size: 24px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.subtitle {
-  text-align: center;
-  color: var(--muted);
-  font-size: 14px;
-  margin: 6px 0 24px;
-}
-</style>
+<style src="../styles/auth-styles/app-logo.css" scoped></style>

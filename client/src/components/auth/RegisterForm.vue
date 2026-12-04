@@ -35,7 +35,7 @@ async function submit(): Promise<void> {
       password: form.password,
     })
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Неизвестная ошибка'
+    error.value = e instanceof Error ? e.message : 'Неизвестная ошибка, попробуйте еще раз'
   } finally {
     loading.value = false
   }
@@ -55,10 +55,4 @@ async function submit(): Promise<void> {
   </form>
 </template>
 
-<style scoped>
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-</style>
+<style src="../../styles/auth-styles/login-form.css" scoped></style>

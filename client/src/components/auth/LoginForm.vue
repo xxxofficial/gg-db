@@ -40,10 +40,4 @@ async function submit(): Promise<void> {
   </form>
 </template>
 
-<style scoped>
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-</style>
+<style src="../../styles/auth-styles/login-form.css" scoped></style>
